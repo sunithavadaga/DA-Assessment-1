@@ -6,7 +6,7 @@
 
 "use strict";
 
-const API_URL = "https://script.google.com/macros/s/AKfycbx4pxz0-zXvG5zOpqbEthW2uwxNICKx3y693RYya6OeZhWvnRb-Di9HTpd-1JhpO6CX/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzmMqlwZMllWOwj7d9SMTaPR1mwaV8iYE2f87R0AxUyGeQm38Seg49VNoH1hrci9S200g/exec";
 const STORAGE_KEY = "client_assessment_pilot_session";
 const ALLOWED_RESPONSE_ORIGINS = origin =>
   origin === "https://script.google.com" ||
