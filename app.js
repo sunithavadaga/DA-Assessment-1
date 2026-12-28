@@ -1,4 +1,3 @@
-
 /****************************************************
  CLIENT ASSESSMENT PILOT — STEP 32: SEQUENTIAL 20 MCQs + SQL + DATA ANALYSIS
  20 intermediate MCQs | SQL task | Python task | 100 marks | 150-minute test
@@ -6,14 +5,15 @@
 ****************************************************/
 
 "use strict";
-const API_URL = "https://script.google.com/macros/s/AKfycbzmMqlwZMllWOwj7d9SMTaPR1mwaV8iYE2f87R0AxUyGeQm38Seg49VNoH1hrci9S200g/exec";
-const STORAGE_KEY = "da_assessment_1_session";
+
+const API_URL = "https://script.google.com/macros/s/AKfycbx4pxz0-zXvG5zOpqbEthW2uwxNICKx3y693RYya6OeZhWvnRb-Di9HTpd-1JhpO6CX/exec";
+const STORAGE_KEY = "client_assessment_pilot_session";
 const ALLOWED_RESPONSE_ORIGINS = origin =>
   origin === "https://script.google.com" ||
   /^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/i.test(origin);
 
 
-// Public Fitness Tracker schema and seed rows supplied with this assessment.
+// Public exercise schema: the stock tables and seed rows supplied with this assessment.
 const STOCK_MARKET_SCHEMA_SQL = String.raw`DROP TABLE IF EXISTS workouts;
 DROP TABLE IF EXISTS users;
 
@@ -1306,6 +1306,7 @@ function renderPythonSection() {
     buttons
   );
 }
+
 async function flushAnswers() {
   if (!sessionState || isCompleted) return true;
   if (savePumpPromise) return savePumpPromise;
