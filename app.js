@@ -924,7 +924,7 @@ function renderSqlSection() {
   buttons.append(back, save, next);
 
   assessmentArea.append(heading, marks, scenario, note, schemaReference, workspace,
-    columnsTitle, columns, sampleTitle, sampleWrap, sampleInstruction,
+    columnsTitle, columns, outputNote, sampleInstruction,
     queryLabel, sqlQueryInput, outputLabel, sqlOutputInput, buttons, status);
 }
 
