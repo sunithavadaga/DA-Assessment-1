@@ -13,8 +13,8 @@ const ALLOWED_RESPONSE_ORIGINS = origin =>
   /^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/i.test(origin);
 
 
-// Public exercise schema: the stock tables and seed rows supplied with this assessment.
-const STOCK_MARKET_SCHEMA_SQL = String.raw`DROP TABLE IF EXISTS workouts;
+// Public exercise schema: Fitness Tracker users, workouts, and sample rows.
+const FITNESS_TRACKER_SCHEMA_SQL = String.raw`DROP TABLE IF EXISTS workouts;
 DROP TABLE IF EXISTS users;
 
 CREATE TABLE users (
@@ -52,7 +52,7 @@ INSERT INTO workouts (user_id, name, started_at, ended_at, total_volume_kg, calo
     (3, 'Tempo Run', DATE_SUB(NOW(), INTERVAL 3 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 3 DAY), INTERVAL 40 MINUTE), 0, 480),
     (4, 'Full Body Strength', DATE_SUB(NOW(), INTERVAL 4 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 4 DAY), INTERVAL 65 MINUTE), 5120.00, 430),
     (4, 'Upper Hypertrophy', DATE_SUB(NOW(), INTERVAL 2 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 2 DAY), INTERVAL 55 MINUTE), 4890.00, 390);`;
-const STOCK_MARKET_QUERY_MARKER = "-- STUDENT QUERY STARTS BELOW";
+const FITNESS_TRACKER_QUERY_MARKER = "-- STUDENT QUERY STARTS BELOW";
 
 const CAMERA_INTERVAL_MINUTES = 5;
 const MEDIAPIPE_VERSION = "1.5.0";
@@ -664,18 +664,18 @@ function setSqlStatus(message, kind = "normal") {
   sqlStatusNode.style.color = kind === "error" ? "#b91c1c" : kind === "success" ? "#15803d" : "#64748b";
 }
 
-function extractStockQueryFromEditor(source) {
+function extractFitnessTrackerQueryFromEditor(source) {
   const text = String(source == null ? "" : source);
   const upper = text.toUpperCase();
-  const at = upper.lastIndexOf(STOCK_MARKET_QUERY_MARKER);
-  return at >= 0 ? text.slice(at + STOCK_MARKET_QUERY_MARKER.length).trim() : text.trim();
+  const at = upper.lastIndexOf(FITNESS_TRACKER_QUERY_MARKER);
+  return at >= 0 ? text.slice(at + FITNESS_TRACKER_QUERY_MARKER.length).trim() : text.trim();
 }
 
-function buildStockMarketEditorSource(savedSource) {
+function buildFitnessTrackerEditorSource(savedSource) {
   const saved = String(savedSource == null ? "" : savedSource);
-  if (saved.toUpperCase().includes(STOCK_MARKET_QUERY_MARKER)) return saved;
+  if (saved.toUpperCase().includes(FITNESS_TRACKER_QUERY_MARKER)) return saved;
   const query = saved.trim();
-  return STOCK_MARKET_SCHEMA_SQL + "\n\n" + STOCK_MARKET_QUERY_MARKER +
+  return FITNESS_TRACKER_SCHEMA_SQL + "\n\n" + FITNESS_TRACKER_QUERY_MARKER +
     "\n-- Write your SELECT query below. Do not change the setup script above.\n" + query;
 }
 
@@ -686,12 +686,12 @@ function extractSqlCodeFromFiles(files) {
   return file ? String(file.content) : null;
 }
 
-function populateStockMarketSqlEditor() {
+function populateFitnessTrackerSqlEditor() {
   if (!sqlEditorFrame || !sqlEditorFrame.contentWindow || isCompleted) return;
-  const source = buildStockMarketEditorSource(sqlDraftQuery);
+  const source = buildFitnessTrackerEditorSource(sqlDraftQuery);
   sqlEditorCode = source;
   sqlEditorHasSource = true;
-  if (sqlQueryInput) sqlQueryInput.value = extractStockQueryFromEditor(source);
+  if (sqlQueryInput) sqlQueryInput.value = extractFitnessTrackerQueryFromEditor(source);
   sqlEditorFrame.contentWindow.postMessage({
     eventType: "populateCode",
     language: "mysql",
@@ -709,7 +709,7 @@ function handleOneCompilerSqlMessage(data) {
     sqlEditorCode = incomingCode;
     sqlEditorHasSource = true;
     sqlDraftQuery = incomingCode;
-    if (sqlQueryInput) sqlQueryInput.value = extractStockQueryFromEditor(incomingCode);
+    if (sqlQueryInput) sqlQueryInput.value = extractFitnessTrackerQueryFromEditor(incomingCode);
     scheduleSqlDraftSave();
   }
 
@@ -751,9 +751,28 @@ function renderSqlSection() {
   marks.className = "sql-marks";
   marks.textContent = "Total: 30 marks | Easy level | MySQL 8.0+ | Suggested time: 20 minutes | One SQL query";
 
+  const scenarioBlock = document.createElement("div");
+  scenarioBlock.className = "sql-question-text";
+  scenarioBlock.style.cssText = "background:#f8fafc;border:1px solid #dbe3ee;border-radius:10px;padding:16px 18px;margin:12px 0 18px;line-height:1.6;color:#263548";
+  const scenarioTitle = document.createElement("h4");
+  scenarioTitle.textContent = "Business scenario";
+  scenarioTitle.style.cssText = "margin:0 0 6px;color:#173b70;font-size:18px";
   const scenario = document.createElement("p");
-  scenario.className = "sql-question-text";
-  scenario.textContent = "A fitness tracking company wants to identify users who burned more than 500 calories across their completed workouts. Write one SQL query using the users and workouts tables to return username, total_workouts and total_calories. Consider only completed workouts where ended_at IS NOT NULL, count completed workouts and sum calories for each user, include only users whose total calories exceed 500, and sort by total_calories in descending order.";
+  scenario.textContent = "A fitness tracking company wants to identify users who burned more than 500 calories across their completed workouts.";
+  scenario.style.margin = "0 0 12px";
+  const taskTitle = document.createElement("h4");
+  taskTitle.textContent = "Your task";
+  taskTitle.style.cssText = "margin:0 0 6px;color:#173b70;font-size:16px";
+  const task = document.createElement("p");
+  task.textContent = "Write one SQL query using the users and workouts tables to return username, total_workouts and total_calories.";
+  task.style.margin = "0 0 10px";
+  const rulesTitle = document.createElement("h4");
+  rulesTitle.textContent = "Business rules";
+  rulesTitle.style.cssText = "margin:0 0 5px;color:#173b70;font-size:16px";
+  const rules = document.createElement("ul");
+  rules.style.cssText = "margin:0;padding-left:22px";
+  ["Consider only completed workouts (ended_at IS NOT NULL).", "Count completed workouts for each user.", "Calculate total calories burned for each user.", "Include only users whose total calories exceed 500.", "Sort by total_calories in descending order."].forEach(text => { const li=document.createElement("li"); li.textContent=text; rules.appendChild(li); });
+  scenarioBlock.append(scenarioTitle, scenario, taskTitle, task, rulesTitle, rules);
 
   const note = document.createElement("p");
   note.className = "sql-note";
@@ -783,6 +802,28 @@ function renderSqlSection() {
   });
   schemaReference.append(schemaSummary, schemaIntro, schemaList);
 
+  // Small sample previews help candidates understand the table structure without revealing the answer.
+  const sampleTitle = document.createElement("h4");
+  sampleTitle.textContent = "Sample records";
+  sampleTitle.style.cssText = "margin:14px 0 8px;color:#173b70";
+  const makePreviewTable = (headers, rows) => {
+    const table = document.createElement("table");
+    table.style.cssText = "width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:14px";
+    const thead = document.createElement("thead");
+    const hr = document.createElement("tr");
+    headers.forEach(value => { const th=document.createElement("th"); th.textContent=value; th.style.cssText="text-align:left;background:#eaf1fb;border:1px solid #cbd5e1;padding:8px"; hr.appendChild(th); });
+    thead.appendChild(hr); table.appendChild(thead);
+    const tbody = document.createElement("tbody");
+    rows.forEach(row => { const tr=document.createElement("tr"); row.forEach(value => { const td=document.createElement("td"); td.textContent=String(value); td.style.cssText="border:1px solid #cbd5e1;padding:8px"; tr.appendChild(td); }); tbody.appendChild(tr); });
+    table.appendChild(tbody); return table;
+  };
+  const usersPreview = makePreviewTable(["id", "username", "email"], [
+    [1, "iron_mike", "mike@fit.com"], [2, "yoga_sara", "sara@fit.com"], [3, "runner_james", "james@fit.com"]
+  ]);
+  const workoutsPreview = makePreviewTable(["id", "user_id", "name", "calories_burned"], [
+    [1, 1, "Heavy Lower A", 620], [2, 1, "Upper Push", 480], [3, 3, "Morning Run", 520]
+  ]);
+  schemaReference.append(sampleTitle, usersPreview, workoutsPreview);
 
   const workspace = document.createElement("div");
   workspace.className = "sql-workspace";
@@ -799,7 +840,7 @@ function renderSqlSection() {
   sqlEditorFrame.style.minHeight = "560px";
   sqlEditorFrame.style.border = "1px solid #cbd5e1";
   sqlEditorFrame.style.borderRadius = "12px";
-  sqlEditorFrame.addEventListener("load", () => setTimeout(populateStockMarketSqlEditor, 1500));
+  sqlEditorFrame.addEventListener("load", () => setTimeout(populateFitnessTrackerSqlEditor, 1500));
 
   const status = document.createElement("p");
   status.className = "save-status";
@@ -817,7 +858,17 @@ function renderSqlSection() {
 
   const outputNote = document.createElement("p");
   outputNote.className = "sql-note";
-  outputNote.textContent = "Return one row per user who meets the calorie condition. Keep the output columns in the exact order shown above. The result is evaluated against the complete Fitness Tracker dataset; no sample answer rows are provided.";
+  outputNote.textContent = "Return one row per user who meets the calorie condition. Keep the output columns in the exact order shown above. The sample below demonstrates the output layout only; these are illustrative values, not assessment answers.";
+  const expectedTitle = document.createElement("h4");
+  expectedTitle.className = "sql-subheading";
+  expectedTitle.textContent = "Sample expected output format";
+  const expectedTable = document.createElement("table");
+  expectedTable.style.cssText = "width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:14px";
+  [["username", "total_workouts", "total_calories"], ["sample_user_a", "2", "750"], ["sample_user_b", "3", "900"]].forEach((row, index) => {
+    const tr = document.createElement("tr");
+    row.forEach(value => { const cell=document.createElement(index===0 ? "th" : "td"); cell.textContent=value; cell.style.cssText="text-align:left;border:1px solid #cbd5e1;padding:9px;background:"+(index===0?"#eaf1fb":"#fff"); tr.appendChild(cell); });
+    expectedTable.appendChild(tr);
+  });
 
   const sampleInstruction = document.createElement("p");
   sampleInstruction.className = "sql-note";
@@ -832,7 +883,7 @@ function renderSqlSection() {
   sqlQueryInput.className = "sql-textarea";
   sqlQueryInput.rows = 5;
   sqlQueryInput.placeholder = "Paste your SELECT query here if it is not captured automatically.";
-  sqlQueryInput.value = extractStockQueryFromEditor(sqlDraftQuery);
+  sqlQueryInput.value = extractFitnessTrackerQueryFromEditor(sqlDraftQuery);
   sqlQueryInput.addEventListener("input", () => {
     sqlEditorCode = sqlQueryInput.value;
     sqlEditorHasSource = false;
@@ -848,7 +899,7 @@ function renderSqlSection() {
   sqlOutputInput.id = "stockSqlOutput";
   sqlOutputInput.className = "sql-textarea sql-output-textarea";
   sqlOutputInput.rows = 10;
-  sqlOutputInput.placeholder = "Paste the complete result table, including column headings and all 9 records.";
+  sqlOutputInput.placeholder = "Paste the complete result table, including column headings and all 3 eligible user records.";
   sqlOutputInput.value = sqlDraftOutput;
   sqlOutputInput.addEventListener("input", () => {
     sqlDraftOutput = sqlOutputInput.value;
@@ -923,8 +974,8 @@ function renderSqlSection() {
   });
   buttons.append(back, save, next);
 
-  assessmentArea.append(heading, marks, scenario, note, schemaReference, workspace,
-    columnsTitle, columns, outputNote, sampleInstruction,
+  assessmentArea.append(heading, marks, scenarioBlock, note, schemaReference, workspace,
+    columnsTitle, columns, outputNote, expectedTitle, expectedTable, sampleInstruction,
     queryLabel, sqlQueryInput, outputLabel, sqlOutputInput, buttons, status);
 }
 
