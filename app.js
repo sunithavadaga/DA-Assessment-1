@@ -1232,7 +1232,7 @@ function renderPythonSection() {
   intro.style.cssText = "margin:0 0 14px;color:#e2e8f0;font-size:16px";
   const meta = document.createElement("div");
   meta.style.cssText = "display:flex;flex-wrap:wrap;gap:8px";
-  ["30 Marks", "Python 3", "Pandas", "Suggested time: 30 minutes"].forEach(value => {
+  ["30 Marks", "Python 3", "Pandas", "Suggested time: 20 minutes"].forEach(value => {
     const chip = document.createElement("span");
     chip.textContent = value;
     chip.style.cssText = "display:inline-block;padding:6px 10px;border:1px solid #7892b5;border-radius:20px;background:#1d416e;color:#fff;font-size:12px;font-weight:600";
@@ -1305,33 +1305,20 @@ function renderPythonSection() {
   const submissionTitle = document.createElement("h4");
   submissionTitle.textContent = "Required Submission";
   submissionTitle.style.cssText = "margin:0 0 8px;color:#173b70;font-size:16px";
-  const submission = document.createElement("p");
-  submission.textContent = "Create a file named submission.json containing exactly five keys: 1.1, 1.2, 1.3, 1.4 and 1.5. Values for 1.1–1.4 must be numeric and rounded to two decimal places. The value for 1.5 must be the product category name as text, matching the dataset exactly.";
-  submission.style.cssText = "margin:0;color:#334155;font-size:14px;line-height:1.6";
-  submissionCard.append(submissionTitle, submission);
+  const submissionIntro = document.createElement("p");
+  submissionIntro.textContent = "Save the file as submission.json in the same working directory as main.py.";
+  submissionIntro.style.cssText = "margin:0 0 10px;color:#334155;font-size:14px;line-height:1.6";
+  const saveCode = document.createElement("pre");
+  saveCode.textContent = 'output_path = Path("submission.json")\noutput_path.write_text(\n    json.dumps(submission, indent=4),\n    encoding="utf-8"\n)';
+  saveCode.style.cssText = "margin:0 0 14px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;overflow:auto;font-size:13px;line-height:1.5;color:#0f172a";
+  const expectedTitle = document.createElement("h5");
+  expectedTitle.textContent = "Expected Output File";
+  expectedTitle.style.cssText = "margin:0 0 8px;color:#173b70;font-size:14px";
+  const expectedOutput = document.createElement("pre");
+  expectedOutput.textContent = '{\n  "1.1": {"answer": result},\n  "1.2": {"answer": result},\n  "1.3": {"answer": result},\n  "1.4": {"answer": result},\n  "1.5": {"answer": result}\n}';
+  expectedOutput.style.cssText = "margin:0;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;overflow:auto;font-size:13px;line-height:1.5;color:#0f172a";
+  submissionCard.append(submissionTitle, submissionIntro, saveCode, expectedTitle, expectedOutput);
   detailsGrid.append(variableCard, submissionCard);
-
-  const instructionsCard = document.createElement("section");
-  instructionsCard.style.cssText = "background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:16px 20px";
-  const instructionTitle = document.createElement("h4");
-  instructionTitle.textContent = "Candidate Instructions";
-  instructionTitle.style.cssText = "margin:0 0 8px;color:#173b70;font-size:16px";
-  const instructions = document.createElement("ol");
-  instructions.style.cssText = "margin:0;padding-left:22px;line-height:1.7;color:#1e3a5f;font-size:14px";
-  [
-    "Write your complete Python solution in solution.py. The editor is intentionally blank; you must write the code yourself.",
-    "Use Python 3 and Pandas to perform the analysis.",
-    "Read the supplied dataset using pd.read_csv('dataset/dataset.csv').",
-    "Calculate each category total from the dataset and round the numeric results to two decimal places.",
-    "Identify the category with the highest total sales from your calculated results. Do not hardcode the answers.",
-    "Create the submission dictionary with the five required keys and save it to submission.json using json.dump(submission, file, indent=4).",
-    "Click Run and wait for confirmation that your source code and submission.json output have been saved."
-  ].forEach(text => {
-    const item = document.createElement("li");
-    item.textContent = text;
-    instructions.appendChild(item);
-  });
-  instructionsCard.append(instructionTitle, instructions);
 
   const workspace = document.createElement("section");
   workspace.style.cssText = "background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px;overflow:hidden";
@@ -1397,7 +1384,7 @@ function renderPythonSection() {
   submit.addEventListener("click", () => submitAssessment(false));
   buttons.append(back, submit);
 
-  page.append(header, problemCard, tasksCard, detailsGrid, instructionsCard, workspace, buttons);
+  page.append(header, problemCard, tasksCard, detailsGrid, workspace, buttons);
   assessmentArea.appendChild(page);
 }
 
