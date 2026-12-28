@@ -813,46 +813,15 @@ function renderSqlSection() {
   columnsTitle.textContent = "Required output columns";
   const columns = document.createElement("p");
   columns.className = "sql-column-list";
-  columns.textContent = "investor_name, portfolio_name, ticker, company_name, shares_held, avg_cost_basis, total_investment";
+  columns.textContent = "username, total_workouts, total_calories";
 
-  const sampleTitle = document.createElement("h4");
-  sampleTitle.className = "sql-subheading";
-  sampleTitle.textContent = "Sample expected output (4 sample records only)";
-  const sampleWrap = document.createElement("div");
-  sampleWrap.className = "sql-sample-table-wrap";
-  const sampleTable = document.createElement("table");
-  sampleTable.className = "sql-sample-table";
-  const sampleHeaders = ["investor_name", "portfolio_name", "ticker", "company_name", "shares_held", "avg_cost_basis", "total_investment"];
-  const sampleRows = [
-    ["Alice Trader", "Alice Growth Portfolio", "AAPL", "Apple Inc.", "15", "210.50", "3157.50"],
-    ["Alice Trader", "Alice Growth Portfolio", "MSFT", "Microsoft Corp.", "8", "400.20", "3201.60"],
-    ["Alice Trader", "Alice Growth Portfolio", "NVDA", "NVIDIA Corp.", "20", "125.80", "2516.00"],
-    ["Bob Warren", "Bob Value Picks", "AAPL", "Apple Inc.", "50", "185.40", "9270.00"]
-  ];
-  const thead = document.createElement("thead");
-  const headerRow = document.createElement("tr");
-  sampleHeaders.forEach(value => {
-    const th = document.createElement("th");
-    th.textContent = value;
-    headerRow.appendChild(th);
-  });
-  thead.appendChild(headerRow);
-  const tbody = document.createElement("tbody");
-  sampleRows.forEach(row => {
-    const tr = document.createElement("tr");
-    row.forEach(value => {
-      const td = document.createElement("td");
-      td.textContent = value;
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-  });
-  sampleTable.append(thead, tbody);
-  sampleWrap.appendChild(sampleTable);
+  const outputNote = document.createElement("p");
+  outputNote.className = "sql-note";
+  outputNote.textContent = "Return one row per user who meets the calorie condition. Keep the output columns in the exact order shown above. The result is evaluated against the complete Fitness Tracker dataset; no sample answer rows are provided.";
 
   const sampleInstruction = document.createElement("p");
   sampleInstruction.className = "sql-note";
-  sampleInstruction.textContent = "The table above shows only four sample records. Your query must return all nine holdings. The editor sends code changes to the portal for autosaving. If the Run result is not captured automatically, copy the complete result grid and paste it into the output box below; that box also autosaves.";
+  sampleInstruction.textContent = "The editor sends code changes to the portal for autosaving. If the Run result is not captured automatically, copy the complete result grid and paste it into the output box below; that box also autosaves.";
 
   const queryLabel = document.createElement("label");
   queryLabel.className = "sql-input-label";
@@ -1046,28 +1015,8 @@ function buildPythonRunnerCode() {
 }
 
 function buildPythonStarterCode() {
-  return [
-    "import pandas as pd",
-    "import json",
-    "",
-    "# Read the supplied Sales Category dataset",
-    "df = pd.read_csv('dataset/dataset.csv')",
-    "",
-    "# Calculate total sales for each required category (round to 2 decimals).",
-    "totals = df.groupby('Product_Category')['Price'].sum().round(2)",
-    "submission = {",
-    "    '1.1': round(float(totals['Stationary']), 2),",
-    "    '1.2': round(float(totals['Electronics']), 2),",
-    "    '1.3': round(float(totals['Cosmetics']), 2),",
-    "    '1.4': round(float(totals['Clothing']), 2),",
-    "    '1.5': str(totals.idxmax())",
-    "}",
-    "",
-    "# Save the required JSON submission file.",
-    "with open('submission.json', 'w', encoding='utf-8') as file:",
-    "    json.dump(submission, file, indent=4)",
-    ""
-  ].join("\n");
+  // Students must write the complete solution themselves.
+  return "";
 }
 
 function extractPythonCodeFromFiles(files) {
@@ -1218,18 +1167,72 @@ function renderPythonSection() {
 
   const heading = document.createElement("h3");
   heading.className = "question-text";
-  heading.textContent = "Section 3 – Data Analysis (Python / Pandas)";
+  heading.textContent = "Section 3 – Sales Category Analysis";
+
   const intro = document.createElement("p");
-  intro.textContent = "Total: 30 marks | Python 3 and Pandas. Analyze the 270-row Sales Category dataset and submit the five required answers in submission.json. Each correct answer is worth 6 marks.";
+  intro.textContent = "Total: 30 marks | Python 3 and Pandas | Suggested time: 30 minutes.";
+
+  const problemTitle = document.createElement("h4");
+  problemTitle.className = "sql-subheading";
+  problemTitle.textContent = "Problem Statement";
+
+  const scenario = document.createElement("p");
+  scenario.className = "sql-question-text";
+  scenario.textContent = "A retail company wants to analyze the sales performance of its product categories. You are provided with a dataset containing sales records. Using Python 3 and Pandas, calculate the total sales for the specified product categories and identify the category with the highest total sales. Your analysis must be performed using the supplied dataset.";
+
+  const taskTitle = document.createElement("h4");
+  taskTitle.className = "sql-subheading";
+  taskTitle.textContent = "Tasks";
+
+  const tasks = document.createElement("ol");
+  [
+    "1.1 Calculate the total sales for the Stationary category. (5 marks)",
+    "1.2 Calculate the total sales for the Electronics category. (5 marks)",
+    "1.3 Calculate the total sales for the Cosmetics category. (5 marks)",
+    "1.4 Calculate the total sales for the Clothing category. (5 marks)",
+    "1.5 Identify the product category with the highest total sales. (10 marks)"
+  ].forEach(text => {
+    const item = document.createElement("li");
+    item.textContent = text;
+    tasks.appendChild(item);
+  });
+
+  const variableTitle = document.createElement("h4");
+  variableTitle.className = "sql-subheading";
+  variableTitle.textContent = "Variable Description";
+
+  const variables = document.createElement("ul");
+  [
+    "ID – Unique identifier for each sales record.",
+    "Product_Category – Product category associated with the sales record.",
+    "Price – Price or sales value recorded for the product."
+  ].forEach(text => {
+    const item = document.createElement("li");
+    item.textContent = text;
+    variables.appendChild(item);
+  });
+
+  const submissionTitle = document.createElement("h4");
+  submissionTitle.className = "sql-subheading";
+  submissionTitle.textContent = "Submission Criteria";
+
+  const submission = document.createElement("p");
+  submission.className = "sql-note";
+  submission.textContent = "Submit your answers in a file named submission.json. The file must contain exactly five keys: 1.1, 1.2, 1.3, 1.4 and 1.5. Values for 1.1–1.4 must be numeric and rounded to two decimal places. The value for 1.5 must be the product category name as text, matching the dataset exactly.";
+
+  const instructionTitle = document.createElement("h4");
+  instructionTitle.className = "sql-subheading";
+  instructionTitle.textContent = "Instructions";
+
   const instructions = document.createElement("ol");
   [
-    "Write your solution in solution.py. The portal automatically saves your source code as you work.",
-    "Read the supplied file using: pd.read_csv('dataset/dataset.csv').",
-    "Calculate total Price for Stationary, Electronics, Cosmetics and Clothing (round each result to 2 decimal places).",
-    "Determine the Product_Category with the highest total sales; spell the category exactly as shown in the dataset.",
-    "Create submission.json with exactly five keys: 1.1, 1.2, 1.3, 1.4 and 1.5. Values 1.1–1.4 must be numbers; 1.5 must be text.",
-    "Save the result using json.dump(submission, file, indent=4). The required filename is submission.json.",
-    "Click Run and wait for confirmation that your .py source and submission.json output have been saved. The sample_submission.json file is included for reference."
+    "Write your complete Python solution in solution.py. The editor is intentionally blank; you must write the code yourself.",
+    "Use Python 3 and Pandas to perform the analysis.",
+    "Read the supplied dataset using pd.read_csv('dataset/dataset.csv').",
+    "Calculate each category total from the dataset and round the numeric results to two decimal places.",
+    "Identify the category with the highest total sales from your calculated results. Do not hardcode the answers.",
+    "Create the submission dictionary with the five required keys and save it to submission.json using json.dump(submission, file, indent=4).",
+    "Click Run and wait for confirmation that your source code and submission.json output have been saved."
   ].forEach(text => {
     const item = document.createElement("li");
     item.textContent = text;
@@ -1240,6 +1243,7 @@ function renderPythonSection() {
   workspace.className = "python-workspace";
   const label = document.createElement("h4");
   label.textContent = "Python coding workspace";
+
   pythonEditorFrame = document.createElement("iframe");
   pythonEditorFrame.id = "oneCompilerPythonEditor";
   pythonEditorFrame.title = "Python coding workspace";
@@ -1260,6 +1264,7 @@ function renderPythonSection() {
 
   const buttons = document.createElement("div");
   buttons.className = "review-actions";
+
   const back = document.createElement("button");
   back.type = "button";
   back.className = "secondary-button";
@@ -1275,6 +1280,7 @@ function renderPythonSection() {
       setPythonStatus("Could not save your latest code. Please stay on this section and retry. " + error.message, "error");
     }
   });
+
   const submit = document.createElement("button");
   submit.type = "button";
   submit.className = "submit-button";
@@ -1283,9 +1289,23 @@ function renderPythonSection() {
   submit.addEventListener("click", () => submitAssessment(false));
   buttons.append(back, submit);
 
-  assessmentArea.append(heading, intro, instructions, workspace, buttons);
+  assessmentArea.append(
+    heading,
+    intro,
+    problemTitle,
+    scenario,
+    taskTitle,
+    tasks,
+    variableTitle,
+    variables,
+    submissionTitle,
+    submission,
+    instructionTitle,
+    instructions,
+    workspace,
+    buttons
+  );
 }
-
 async function flushAnswers() {
   if (!sessionState || isCompleted) return true;
   if (savePumpPromise) return savePumpPromise;
