@@ -1216,43 +1216,79 @@ function renderPythonSection() {
   pythonAssessmentRendered = true;
   assessmentArea.replaceChildren();
 
+  // HackerEarth-style problem statement layout. This changes presentation only;
+  // the existing dataset, runner, autosave, evaluation and submission flow remain intact.
+  const page = document.createElement("div");
+  page.className = "python-assessment-page";
+  page.style.cssText = "display:grid;gap:18px;max-width:1100px;margin:0 auto;color:#1e293b";
+
+  const header = document.createElement("div");
+  header.style.cssText = "background:#102b52;color:#fff;border-radius:12px;padding:20px 22px";
   const heading = document.createElement("h3");
-  heading.className = "question-text";
-  heading.textContent = "Section 3 – Sales Category Analysis";
-
+  heading.textContent = "Section 3 – Python Coding Challenge";
+  heading.style.cssText = "margin:0 0 8px;font-size:22px;color:#fff";
   const intro = document.createElement("p");
-  intro.textContent = "Total: 30 marks | Python 3 and Pandas | Suggested time: 30 minutes.";
-
-  const problemTitle = document.createElement("h4");
-  problemTitle.className = "sql-subheading";
-  problemTitle.textContent = "Problem Statement";
-
-  const scenario = document.createElement("p");
-  scenario.className = "sql-question-text";
-  scenario.textContent = "A retail company wants to analyze the sales performance of its product categories. You are provided with a dataset containing sales records. Using Python 3 and Pandas, calculate the total sales for the specified product categories and identify the category with the highest total sales. Your analysis must be performed using the supplied dataset.";
-
-  const taskTitle = document.createElement("h4");
-  taskTitle.className = "sql-subheading";
-  taskTitle.textContent = "Tasks";
-
-  const tasks = document.createElement("ol");
-  [
-    "1.1 Calculate the total sales for the Stationary category. (5 marks)",
-    "1.2 Calculate the total sales for the Electronics category. (5 marks)",
-    "1.3 Calculate the total sales for the Cosmetics category. (5 marks)",
-    "1.4 Calculate the total sales for the Clothing category. (5 marks)",
-    "1.5 Identify the product category with the highest total sales. (10 marks)"
-  ].forEach(text => {
-    const item = document.createElement("li");
-    item.textContent = text;
-    tasks.appendChild(item);
+  intro.textContent = "Sales Category Analysis";
+  intro.style.cssText = "margin:0 0 14px;color:#e2e8f0;font-size:16px";
+  const meta = document.createElement("div");
+  meta.style.cssText = "display:flex;flex-wrap:wrap;gap:8px";
+  ["30 Marks", "Python 3", "Pandas", "Suggested time: 30 minutes"].forEach(value => {
+    const chip = document.createElement("span");
+    chip.textContent = value;
+    chip.style.cssText = "display:inline-block;padding:6px 10px;border:1px solid #7892b5;border-radius:20px;background:#1d416e;color:#fff;font-size:12px;font-weight:600";
+    meta.appendChild(chip);
   });
+  header.append(heading, intro, meta);
 
+  const problemCard = document.createElement("section");
+  problemCard.style.cssText = "background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:18px 20px;line-height:1.65";
+  const problemTitle = document.createElement("h4");
+  problemTitle.textContent = "Problem Statement";
+  problemTitle.style.cssText = "margin:0 0 8px;color:#173b70;font-size:18px";
+  const scenario = document.createElement("p");
+  scenario.textContent = "A retail company wants to analyze the sales performance of its product categories. You are provided with a dataset containing sales records. Using Python 3 and Pandas, calculate the total sales for the specified product categories and identify the category with the highest total sales. Your analysis must be performed using the supplied dataset.";
+  scenario.style.cssText = "margin:0;color:#334155";
+  problemCard.append(problemTitle, scenario);
+
+  const tasksCard = document.createElement("section");
+  tasksCard.style.cssText = "background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:18px 20px";
+  const taskTitle = document.createElement("h4");
+  taskTitle.textContent = "Tasks and Marks";
+  taskTitle.style.cssText = "margin:0 0 12px;color:#173b70;font-size:18px";
+  const taskList = document.createElement("div");
+  taskList.style.cssText = "display:grid;gap:9px";
+  [
+    ["1.1", "Calculate the total sales for the Stationary category.", "5 marks"],
+    ["1.2", "Calculate the total sales for the Electronics category.", "5 marks"],
+    ["1.3", "Calculate the total sales for the Cosmetics category.", "5 marks"],
+    ["1.4", "Calculate the total sales for the Clothing category.", "5 marks"],
+    ["1.5", "Identify the product category with the highest total sales.", "10 marks"]
+  ].forEach(([number, description, marks]) => {
+    const row = document.createElement("div");
+    row.style.cssText = "display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px";
+    const numberNode = document.createElement("strong");
+    numberNode.textContent = number;
+    numberNode.style.cssText = "color:#1d4ed8;font-size:14px";
+    const descriptionNode = document.createElement("span");
+    descriptionNode.textContent = description;
+    descriptionNode.style.cssText = "font-size:14px";
+    const marksNode = document.createElement("span");
+    marksNode.textContent = marks;
+    marksNode.style.cssText = "white-space:nowrap;color:#0f766e;font-weight:700;font-size:13px";
+    row.append(numberNode, descriptionNode, marksNode);
+    taskList.appendChild(row);
+  });
+  tasksCard.append(taskTitle, taskList);
+
+  const detailsGrid = document.createElement("div");
+  detailsGrid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px";
+  const variableCard = document.createElement("section");
+  variableCard.style.cssText = "background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:16px 18px";
   const variableTitle = document.createElement("h4");
-  variableTitle.className = "sql-subheading";
-  variableTitle.textContent = "Variable Description";
-
+  variableTitle.textContent = "Dataset Fields";
+  variableTitle.style.cssText = "margin:0 0 8px;color:#173b70;font-size:16px";
   const variables = document.createElement("ul");
+  variables.style.cssText = "margin:0;padding-left:20px;line-height:1.7;color:#334155;font-size:14px";
   [
     "ID – Unique identifier for each sales record.",
     "Product_Category – Product category associated with the sales record.",
@@ -1262,20 +1298,26 @@ function renderPythonSection() {
     item.textContent = text;
     variables.appendChild(item);
   });
+  variableCard.append(variableTitle, variables);
 
+  const submissionCard = document.createElement("section");
+  submissionCard.style.cssText = "background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:16px 18px";
   const submissionTitle = document.createElement("h4");
-  submissionTitle.className = "sql-subheading";
-  submissionTitle.textContent = "Submission Criteria";
-
+  submissionTitle.textContent = "Required Submission";
+  submissionTitle.style.cssText = "margin:0 0 8px;color:#173b70;font-size:16px";
   const submission = document.createElement("p");
-  submission.className = "sql-note";
-  submission.textContent = "Submit your answers in a file named submission.json. The file must contain exactly five keys: 1.1, 1.2, 1.3, 1.4 and 1.5. Values for 1.1–1.4 must be numeric and rounded to two decimal places. The value for 1.5 must be the product category name as text, matching the dataset exactly.";
+  submission.textContent = "Create a file named submission.json containing exactly five keys: 1.1, 1.2, 1.3, 1.4 and 1.5. Values for 1.1–1.4 must be numeric and rounded to two decimal places. The value for 1.5 must be the product category name as text, matching the dataset exactly.";
+  submission.style.cssText = "margin:0;color:#334155;font-size:14px;line-height:1.6";
+  submissionCard.append(submissionTitle, submission);
+  detailsGrid.append(variableCard, submissionCard);
 
+  const instructionsCard = document.createElement("section");
+  instructionsCard.style.cssText = "background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:16px 20px";
   const instructionTitle = document.createElement("h4");
-  instructionTitle.className = "sql-subheading";
-  instructionTitle.textContent = "Instructions";
-
+  instructionTitle.textContent = "Candidate Instructions";
+  instructionTitle.style.cssText = "margin:0 0 8px;color:#173b70;font-size:16px";
   const instructions = document.createElement("ol");
+  instructions.style.cssText = "margin:0;padding-left:22px;line-height:1.7;color:#1e3a5f;font-size:14px";
   [
     "Write your complete Python solution in solution.py. The editor is intentionally blank; you must write the code yourself.",
     "Use Python 3 and Pandas to perform the analysis.",
@@ -1289,11 +1331,23 @@ function renderPythonSection() {
     item.textContent = text;
     instructions.appendChild(item);
   });
+  instructionsCard.append(instructionTitle, instructions);
 
-  const workspace = document.createElement("div");
-  workspace.className = "python-workspace";
+  const workspace = document.createElement("section");
+  workspace.style.cssText = "background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px;overflow:hidden";
+  const workspaceHeader = document.createElement("div");
+  workspaceHeader.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px";
   const label = document.createElement("h4");
-  label.textContent = "Python coding workspace";
+  label.textContent = "Coding Workspace";
+  label.style.cssText = "margin:0;color:#173b70;font-size:18px";
+  const languageTag = document.createElement("span");
+  languageTag.textContent = "Python 3 · Pandas";
+  languageTag.style.cssText = "padding:5px 10px;border-radius:16px;background:#e0f2fe;color:#075985;font-size:12px;font-weight:700";
+  workspaceHeader.append(label, languageTag);
+
+  const editorHint = document.createElement("p");
+  editorHint.textContent = "Write your solution in solution.py. The dataset and runner files are provided in the editor workspace.";
+  editorHint.style.cssText = "margin:0 0 12px;color:#475569;font-size:13px;line-height:1.5";
 
   pythonEditorFrame = document.createElement("iframe");
   pythonEditorFrame.id = "oneCompilerPythonEditor";
@@ -1304,22 +1358,25 @@ function renderPythonSection() {
   pythonEditorFrame.style.width = "100%";
   pythonEditorFrame.style.minHeight = "540px";
   pythonEditorFrame.style.border = "1px solid #cbd5e1";
-  pythonEditorFrame.style.borderRadius = "12px";
+  pythonEditorFrame.style.borderRadius = "10px";
   pythonEditorFrame.addEventListener("load", () => setTimeout(populatePythonAssessmentFiles, 1800));
 
   pythonEditorStatusNode = document.createElement("p");
   pythonEditorStatusNode.className = "save-status";
   pythonEditorStatusNode.setAttribute("role", "status");
   pythonEditorStatusNode.textContent = "Loading Python workspace…";
-  workspace.append(label, pythonEditorFrame, pythonEditorStatusNode);
+  pythonEditorStatusNode.style.cssText = "margin:10px 0 0;padding:9px 11px;border-radius:7px;background:#f8fafc;font-size:13px";
+
+  workspace.append(workspaceHeader, editorHint, pythonEditorFrame, pythonEditorStatusNode);
 
   const buttons = document.createElement("div");
   buttons.className = "review-actions";
+  buttons.style.cssText = "display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:4px";
 
   const back = document.createElement("button");
   back.type = "button";
   back.className = "secondary-button";
-  back.textContent = "Back to SQL section";
+  back.textContent = "← Back to SQL section";
   back.disabled = isSubmitting;
   back.addEventListener("click", async () => {
     try {
@@ -1335,27 +1392,13 @@ function renderPythonSection() {
   const submit = document.createElement("button");
   submit.type = "button";
   submit.className = "submit-button";
-  submit.textContent = "Submit assessment";
+  submit.textContent = "Submit Assessment";
   submit.disabled = isSubmitting;
   submit.addEventListener("click", () => submitAssessment(false));
   buttons.append(back, submit);
 
-  assessmentArea.append(
-    heading,
-    intro,
-    problemTitle,
-    scenario,
-    taskTitle,
-    tasks,
-    variableTitle,
-    variables,
-    submissionTitle,
-    submission,
-    instructionTitle,
-    instructions,
-    workspace,
-    buttons
-  );
+  page.append(header, problemCard, tasksCard, detailsGrid, instructionsCard, workspace, buttons);
+  assessmentArea.appendChild(page);
 }
 
 async function flushAnswers() {
